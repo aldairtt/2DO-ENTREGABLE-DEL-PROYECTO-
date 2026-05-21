@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Catálogo de Productos</title>
+
+<link rel="stylesheet" href="style.css">
+
+<!-- ICONOS -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header id="inicio">
+
+<nav class="navbar">
+
+    <div class="logo-container">
+    <img src="logo.png" class="logo-img">
+    <div class="logo-text">
+        Panadería <span>Carmencita</span>
+    </div>
+    </div>
+
+    <ul class="nav-links">
+    <li><a href="index.html">Inicio</a></li>
+    <li><a href="productos.html">Productos</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="galeria.html">Galería</a></li>
+    <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+
+</nav>
+
+</header>
+
+<!-- CONTENIDO -->
+<section>
+
+<div class="titulo">
+  <h2>Catálogo Completo</h2>
+</div>
+
+<!-- BOTONES DE FILTRO -->
+<!-- BOTONES DE CATEGORÍA (BIEN ESTRUCTURADOS) -->
+<div class="filtros">
+
+  <button class="btn-filtro" onclick="filtrarCategoria('todos')">
+    🌟 Todos
+  </button>
+
+  <button class="btn-filtro" onclick="filtrarCategoria('Panes')">
+    🥖 Panes
+  </button>
+
+  <button class="btn-filtro" onclick="filtrarCategoria('Dulces')">
+    🍩 Dulces
+  </button>
+
+  <button class="btn-filtro" onclick="filtrarCategoria('Tortas')">
+    🍰 Tortas
+  </button>
+
+</div>  
+
+<br>
+
+<!-- TABLA -->
+<table class="tabla" id="tabla">
+
+  <tr>
+    <th>Producto</th>
+    <th>Precio</th>
+    <th>Categoría</th>
+    
+  </tr>
+
+  <tr data-categoria="Panes">
+    <td>Pan Francés</td>
+    <td>S/ 0.50</td>
+    <td>Panes</td>
+    
+  </tr>
+
+  <tr data-categoria="Panes">
+    <td>Pan Integral</td>
+    <td>S/ 1.00</td>
+    <td>Panes</td>
+    
+  </tr>
+
+  <tr data-categoria="Dulces">
+    <td>Croissant</td>
+    <td>S/ 4.00</td>
+    <td>Dulces</td>
+    
+  </tr>
+
+  <tr data-categoria="Dulces">
+    <td>Donas</td>
+    <td>S/ 3.00</td>
+    <td>Dulces</td>
+    
+  </tr>
+
+  <tr data-categoria="Tortas">
+    <td>Torta Chocolate</td>
+    <td>S/ 45.00</td>
+    <td>Tortas</td>
+    
+  </tr>
+
+  <tr data-categoria="Tortas">
+    <td>Brownie</td>
+    <td>S/ 7.00</td>
+    <td>Tortas</td>
+    
+  </tr>
+
+</table>
+
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+<h2>Panadería Carmencita</h2>
+
+<p>El sabor artesanal que acompaña a tu familia todos los días.</p>
+
+<div class="sociales">
+
+    <a href="https://www.facebook.com/"><i class="fab fa-facebook"></i></a>
+    <a href="https://www.instagram.com/aldair_ttito/"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.tiktok.com/"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/982022425"><i class="fab fa-whatsapp"></i></a>
+
+</div>
+
+<div class="info-extra">
+
+    <p><i class="fas fa-location-dot"></i> Cusco - Perú</p>
+    <p><i class="fas fa-phone"></i> +51 982022425</p>
+    <p><i class="fas fa-clock"></i> 7:00 AM - 9:00 PM</p>
+
+</div>
+
+<button id="modoOscuro" class="btn">🌙 Modo Oscuro</button>
+
+<p>© 2026 Todos los derechos reservados</p>
+
+</footer>
+
+<!-- SCRIPT FILTRO -->
+<script>
+function filtrarCategoria(cat) {
+  let filas = document.querySelectorAll("#tabla tr");
+
+  filas.forEach((fila, index) => {
+    if (index === 0) return; // encabezado
+
+    let categoria = fila.getAttribute("data-categoria");
+
+    if (cat === "todos") {
+      fila.style.display = "";
+    } else {
+      fila.style.display = (categoria === cat) ? "" : "none";
+    }
+  });
+}
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
